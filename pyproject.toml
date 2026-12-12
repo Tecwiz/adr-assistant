@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "adr-assistant"
+version = "0.1.0"
+description = "Ask your architecture decision records and runbooks, and get answers with citations."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Kevin Brennan" }]
+requires-python = ">=3.11"
+dependencies = ["rank-bm25>=0.2.2", "pyyaml>=6"]
+
+[project.optional-dependencies]
+claude = ["anthropic>=0.40"]
+mcp = ["mcp>=2.3,<3"]
+dev = ["pytest>=8", "ruff==0.17.7", "mcp>=2.3,<3"]
+
+[project.scripts]
+adr-ask = "adr_assistant.cli:main"
+adr-mcp = "adr_assistant.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

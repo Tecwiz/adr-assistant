@@ -1,0 +1,36 @@
+# Each question names the document that should answer it. "none" means the
+# assistant should say it could not find the answer.
+- question: Why did we choose Snowflake as the warehouse?
+  expect: decisions/0001-cloud-data-warehouse.md
+- question: Which warehouses did we compare?
+  expect: decisions/0001-cloud-data-warehouse.md
+- question: How long do we keep events in Kafka?
+  expect: decisions/0002-kafka-retention.md
+- question: How do I replay events from two weeks ago?
+  expect: decisions/0002-kafka-retention.md
+- question: Why do we land streaming data as Iceberg tables?
+  expect: decisions/0003-open-table-format.md
+- question: Can another job write to the landing tables?
+  expect: decisions/0003-open-table-format.md
+- question: What tests does every mart model need?
+  expect: decisions/0004-dbt-for-transformations.md
+- question: Why can't I apply Terraform to production from my laptop?
+  expect: decisions/0005-terraform-state.md
+- question: Are secrets stored in Terraform state?
+  expect: decisions/0005-terraform-state.md
+- question: Who can see unmasked customer email addresses?
+  expect: decisions/0006-personal-data-masking.md
+- question: Can an AI assistant get write access to the warehouse?
+  expect: decisions/0007-ai-assistants-read-only.md
+- question: Do we still load orders with a nightly batch?
+  expect: decisions/0008-superseded-nightly-batch.md
+- question: What do I do when a streaming table stops updating?
+  expect: runbooks/suspended-table.md
+- question: When should I page the on-call engineer for a stuck table?
+  expect: runbooks/suspended-table.md
+- question: When do we scale up the finance warehouse for month end?
+  expect: runbooks/month-end.md
+- question: What is the office wifi password?
+  expect: none
+- question: Who won the football last night?
+  expect: none
